@@ -1,0 +1,122 @@
+{
+  "domains": [
+    {
+      "name": "Authentication",
+      "keywords": ["login", "signin", "logout", "jwt", "oauth", "oidc", "okta", "auth", "identity", "authorization", "bearer"],
+      "folderHints": ["auth", "authentication", "security", "login", "identity", "okta"],
+      "symbolHints": ["authservice", "logincomponent", "authguard", "oktaconfiguration", "authenticationcontroller", "jwttokenprovider"],
+      "technologyHints": ["dotnet", "angular", "react"]
+    },
+    {
+      "name": "Database",
+      "keywords": ["sql", "postgres", "postgresql", "entity", "ef", "migration", "repository", "query", "db", "database"],
+      "folderHints": ["database", "repository", "repositories", "data", "migrations", "postgres", "sql"],
+      "symbolHints": ["repository", "dbcontext", "migration", "queryhandler", "postgresclient", "unitofwork"],
+      "technologyHints": ["postgresql", "sql", "dotnet"]
+    },
+    {
+      "name": "Cloud",
+      "keywords": ["azure", "aks", "kubernetes", "docker", "container", "storage", "keyvault", "deployment", "cluster"],
+      "folderHints": ["azure", "aks", "kubernetes", "docker", "container", "deployment", "infra", "cloud"],
+      "symbolHints": ["azureclient", "keyvaultprovider", "kubernetesoperator", "deploymentservice", "containerconfig"],
+      "technologyHints": ["azure", "kubernetes", "docker"]
+    },
+    {
+      "name": "Frontend",
+      "keywords": ["angular", "react", "component", "routing", "html", "css", "ui", "view", "page"],
+      "folderHints": ["components", "component", "pages", "views", "routing", "ui", "web", "frontend"],
+      "symbolHints": ["component", "module", "route", "controller", "viewmodel", "guard"],
+      "technologyHints": ["angular", "react", "typescript", "javascript"]
+    },
+    {
+      "name": "Messaging",
+      "keywords": ["kafka", "redpanda", "signalr", "rabbitmq", "servicebus", "topic", "consumer", "producer", "hub"],
+      "folderHints": ["messaging", "signalr", "kafka", "events", "eventbus", "queue", "servicebus", "rabbitmq"],
+      "symbolHints": ["signalrhub", "kafkaproducer", "kafkaconsumer", "eventpublisher", "eventsubscriber", "messagehandler"],
+      "technologyHints": ["kafka", "signalr", "azure"]
+    },
+    {
+      "name": "OilAndGas",
+      "keywords": ["witsml", "etp", "channel", "log", "well", "wellbore", "trajectory", "mudlog", "dwo", "rts"],
+      "folderHints": ["witsml", "etp", "well", "wellbore", "trajectory", "mudlog", "rts", "drilling"],
+      "symbolHints": ["witsmlclient", "etpconnection", "rtsapi", "wellboreservice", "trajectoryservice", "mudlogreader"],
+      "technologyHints": ["witsml", "etp"]
+    }
+  ],
+  "technologyBoosts": [
+    {
+      "technology": "Angular",
+      "filePatterns": [".component.ts", ".module.ts", ".service.ts", ".guard.ts", "app-routing.module.ts", "angular.json"],
+      "folderHints": ["components", "services", "guards", "modules"],
+      "symbolHints": ["component", "ngmodule", "injectable", "guard", "route"]
+    },
+    {
+      "technology": "React",
+      "filePatterns": [".tsx", ".jsx", "index.tsx", "app.tsx"],
+      "folderHints": ["components", "hooks", "pages"],
+      "symbolHints": ["useeffect", "usestate", "memo", "props", "component"]
+    },
+    {
+      "technology": "DotNet",
+      "filePatterns": [".cs", "program.cs", "startup.cs"],
+      "folderHints": ["controllers", "services", "middleware"],
+      "symbolHints": ["controller", "service", "builder", "host", "dependencyinjection"]
+    },
+    {
+      "technology": "SignalR",
+      "filePatterns": ["hub.cs", "signalr"],
+      "folderHints": ["hubs", "signalr"],
+      "symbolHints": ["hub", "hubconnection", "clientproxy"]
+    },
+    {
+      "technology": "Kafka",
+      "filePatterns": ["kafka", "producer", "consumer"],
+      "folderHints": ["kafka", "messaging", "events"],
+      "symbolHints": ["producer", "consumer", "topic", "broker"]
+    },
+    {
+      "technology": "PostgreSQL",
+      "filePatterns": ["postgres", "npgsql", "migration"],
+      "folderHints": ["repository", "migrations", "database", "data"],
+      "symbolHints": ["dbcontext", "repository", "migration", "query"]
+    },
+    {
+      "technology": "Azure",
+      "filePatterns": ["azure", "servicebus", "functions"],
+      "folderHints": ["azure", "cloud", "infra"],
+      "symbolHints": ["servicebus", "keyvault", "blob", "cosmos"]
+    },
+    {
+      "technology": "Kubernetes",
+      "filePatterns": ["k8s", "kubernetes", "helm"],
+      "folderHints": ["k8s", "kubernetes", "deploy"],
+      "symbolHints": ["deployment", "pod", "cluster"]
+    }
+  ],
+  "configurationRules": {
+    "configFileNames": ["package.json", "tsconfig.json", "launch.json", "settings.json", "appsettings.json", "nuget.config", "dockerfile", "docker-compose.yml"],
+    "configExtensions": [".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".env"],
+    "explicitConfigKeywords": ["config", "configure", "configuration", "settings", "environment", "package", "tsconfig", "launch", "version", "build", "pipeline"],
+    "entryPointFileNames": ["program.cs", "main.ts", "app.ts", "startup.cs", "app.module.ts", "index.ts"]
+  },
+  "dependencyBoost": {
+    "enabled": true,
+    "topSeedCount": 5,
+    "minSeedScore": 60,
+    "boostPerLinkedSeed": 3,
+    "maxBoost": 12
+  },
+  "rankingWeights": {
+    "Intent": 25,
+    "Domain": 25,
+    "Technology": 15,
+    "Symbol": 15,
+    "Folder": 10,
+    "Dependency": 5,
+    "Recency": 5,
+    "Keyword": 0,
+    "FileName": 0,
+    "Configuration": 0,
+    "Custom": 0
+  }
+}

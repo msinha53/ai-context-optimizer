@@ -1,0 +1,283 @@
+{
+  "name": "ai-context-optimizer",
+  "displayName": "AI Context Optimizer",
+  "description": "Enterprise AI Context Optimization for GitHub Copilot, ChatGPT, Claude, Gemini and other LLMs. Automatically analyzes workspace, dependencies, intent, relevance, token budget and generates AI-ready prompts.",
+  "version": "1.0.0-pre.1",
+  "preview": true,
+  "publisher": "msinha",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "keywords": [
+    "ai", "prompt", "optimizer", "copilot", "chatgpt", "claude", "gemini",
+    "tokens", "llm", "productivity", "context", "security", "quality", "vscode",
+    "github",
+    "developer",
+    "typescript",
+    "dotnet",
+    "angular",
+    "rag",
+    "semantic",
+    "dependency",
+    "workspace"
+  ],
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/msinha53/ai-context-optimizer"
+  },
+    "homepage": "https://github.com/msinha53/ai-context-optimizer",
+    "bugs": {
+    "url": "https://github.com/msinha53/ai-context-optimizer/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/msinha53"
+  },
+  "galleryBanner": {
+    "color": "#007ACC",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onCommand:ai-context-optimizer.countTokens",
+    "onCommand:ai-context-optimizer.optimizePrompt",
+    "onCommand:ai-context-optimizer.analyzeWorkspace",
+    "onCommand:ai-context-optimizer.buildContext",
+    "onCommand:ai-context-optimizer.dashboard",
+    "onCommand:ai-context-optimizer.indexWorkspace",
+    "onCommand:ai-context-optimizer.buildDependencyGraph",
+    "onCommand:ai-context-optimizer.assembleContext",
+    "onCommand:ai-context-optimizer.runCandidatePipeline",
+    "onCommand:ai-context-optimizer.runAIPipeline",
+    "onCommand:ai-context-optimizer.generateCopilotPrompt",
+    "onCommand:ai-context-optimizer.generateCopilotPromptAdvanced",
+    "onCommand:ai-context-optimizer.previewCopilotPrompt",
+    "onCommand:ai-context-optimizer.copyCopilotPrompt",
+    "onCommand:ai-context-optimizer.exportCopilotPrompt"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-context-optimizer.generateCopilotPrompt",
+        "title": "Generate Copilot Prompt",
+        "category": "AI Context Optimizer"
+      },
+      {
+        "command": "ai-context-optimizer.generateCopilotPromptAdvanced",
+        "title": "Generate Copilot Prompt (Advanced)",
+        "category": "AI Context Optimizer"
+      },
+      {
+        "command": "ai-context-optimizer.optimizePrompt",
+        "title": "Optimize Prompt",
+        "category": "AI Context Optimizer"
+      },
+      {
+        "command": "ai-context-optimizer.dashboard",
+        "title": "Open Dashboard",
+        "category": "AI Context Optimizer"
+      },
+      {
+        "command": "ai-context-optimizer.exportCopilotPrompt",
+        "title": "Export Prompt",
+        "category": "AI Context Optimizer"
+      },
+      {
+        "command": "ai-context-optimizer.countTokens",
+        "title": "Count Tokens in Selection or File",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.analyzeWorkspace",
+        "title": "Analyze Workspace",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.buildContext",
+        "title": "Build Context for Prompt",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.indexWorkspace",
+        "title": "Build Semantic Index",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.buildDependencyGraph",
+        "title": "Build Dependency Graph",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.assembleContext",
+        "title": "Assemble Context Package",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.runCandidatePipeline",
+        "title": "Run Candidate Pipeline",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.runAIPipeline",
+        "title": "Run AI Pipeline",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.previewCopilotPrompt",
+        "title": "Preview Copilot Prompt",
+        "category": "AI Context Optimizer (Developer)"
+      },
+      {
+        "command": "ai-context-optimizer.copyCopilotPrompt",
+        "title": "Copy Copilot Prompt to Clipboard",
+        "category": "AI Context Optimizer (Developer)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "ai-context-optimizer.countTokens",        "when": "false" },
+        { "command": "ai-context-optimizer.analyzeWorkspace",   "when": "false" },
+        { "command": "ai-context-optimizer.buildContext",       "when": "false" },
+        { "command": "ai-context-optimizer.indexWorkspace",     "when": "false" },
+        { "command": "ai-context-optimizer.buildDependencyGraph", "when": "false" },
+        { "command": "ai-context-optimizer.assembleContext",    "when": "false" },
+        { "command": "ai-context-optimizer.runCandidatePipeline", "when": "false" },
+        { "command": "ai-context-optimizer.runAIPipeline",      "when": "false" },
+        { "command": "ai-context-optimizer.previewCopilotPrompt", "when": "false" },
+        { "command": "ai-context-optimizer.copyCopilotPrompt",  "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "AI Context Optimizer",
+      "properties": {
+        "aiContextOptimizer.enableSensitiveScanner": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Scan prompts for sensitive data (API keys, tokens, passwords, connection strings) before optimization. A warning dialog will appear when findings are detected."
+        },
+        "aiContextOptimizer.enableQualityAnalyzer": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Analyze prompt quality before and after optimization. Scores are based on clarity, structure, specificity, and context."
+        },
+        "aiContextOptimizer.enablePromptHistory": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Persist optimization history across VS Code sessions. View and search past optimizations in the dashboard."
+        },
+        "aiContextOptimizer.autoMaskSensitiveData": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Automatically mask detected sensitive data without showing a confirmation dialog."
+        },
+        "aiContextOptimizer.autoCopyPreparedPrompt": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Automatically copy the AI-ready prompt to the clipboard after the **Prepare Prompt** workflow completes successfully. Disable to keep manual copy behavior."
+        },
+        "aiContextOptimizer.showDashboardAfterOptimization": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Automatically open the dashboard panel after each prompt optimization."
+        },
+        "aiContextOptimizer.statusBarDurationSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "markdownDescription": "How long (in seconds) the status bar result stays visible after an optimization. Set to `0` to keep it visible permanently."
+        },
+        "aiContextOptimizer.copilot.defaultPromptStyle": {
+          "type": "string",
+          "default": "Balanced",
+          "enum": ["Balanced", "Minimal", "Detailed", "Debug", "ArchitectureReview", "CodeReview", "BugFix"],
+          "enumDescriptions": [
+            "All sections at moderate depth — best for general tasks",
+            "Compact — top files and task only",
+            "Full context — all files, explainability, and smart context",
+            "Full diagnostics including pipeline validation data",
+            "Emphasises dependencies, interfaces, and design patterns",
+            "Focuses on quality, patterns, and correctness",
+            "Focuses on error paths and affected files"
+          ],
+          "markdownDescription": "Default prompt style for the Generate Copilot Prompt command."
+        },
+        "aiContextOptimizer.copilot.defaultExportFormat": {
+          "type": "string",
+          "default": "markdown",
+          "enum": ["markdown", "json", "plaintext"],
+          "enumDescriptions": [
+            "Markdown document with metadata header",
+            "Structured JSON with all prompt fields",
+            "Plain text without Markdown formatting"
+          ],
+          "markdownDescription": "Default export format for the Export Copilot Prompt command."
+        },
+        "aiContextOptimizer.copilot.defaultTokenBudget": {
+          "type": "number",
+          "default": 32000,
+          "minimum": 1000,
+          "markdownDescription": "Default token budget for generated Copilot prompts."
+        },
+        "aiContextOptimizer.copilot.autoCopyPrompt": {
+          "type": "boolean",
+          "default": true,
+          "order": 40,
+          "markdownDescription": "Automatically copy the generated prompt to the clipboard when the one-click workflow completes. Disable to copy manually using **AI Context Optimizer: Advanced: Copy Copilot Prompt to Clipboard**."
+        },
+        "aiContextOptimizer.copilot.showPromptPreview": {
+          "type": "boolean",
+          "default": true,
+          "order": 50,
+          "markdownDescription": "Open a Markdown preview of the generated Copilot prompt after generation. Useful for reviewing the prompt before pasting into a chat window."
+        },
+        "aiContextOptimizer.copilot.autoOpenChat": {
+          "type": "boolean",
+          "default": true,
+          "order": 60,
+          "markdownDescription": "Automatically focus GitHub Copilot Chat after a prompt is generated and copied. Requires the [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extension."
+        },
+        "aiContextOptimizer.copilot.showCompletionNotification": {
+          "type": "boolean",
+          "default": true,
+          "order": 70,
+          "markdownDescription": "Show a completion notification with a workflow summary after the **Generate Copilot Prompt** command finishes."
+        },
+        "aiContextOptimizer.showWelcomeOnFirstRun": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the welcome onboarding dialog the first time AI Context Optimizer is activated. Set to `false` to suppress the welcome message."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:coverage": "vscode-test --coverage"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

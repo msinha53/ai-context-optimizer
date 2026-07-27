@@ -1,0 +1,263 @@
+
+> ai-context-optimizer@1.0.0 pretest
+> npm run compile && npm run lint
+
+
+> ai-context-optimizer@1.0.0 compile
+> tsc -p ./
+
+
+> ai-context-optimizer@1.0.0 lint
+> eslint src
+
+
+> ai-context-optimizer@1.0.0 test
+> vscode-test
+
+- Resolving version...
+Γ£ö Validated version: 1.127.0
+Γ£ö Found existing install in C:\SourceCode\AI Context Optimizer\.vscode-test\vscode-win32-x64-archive-1.127.0
+
+Warning: 'cached-data' is not in the list of known options, but still passed to Electron/Chromium.
+[main 2026-07-07T17:02:45.824Z] StorageMainService: creating application shared storage
+[main 2026-07-07T17:02:45.952Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-07-07T17:02:45.953Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-07-07T17:02:45.963Z] Error: Error mutex already exists
+    at As.installMutex (file:///C:/SourceCode/AI%20Context%20Optimizer/.vscode-test/vscode-win32-x64-archive-1.127.0/4fe60c8b1c/resources/app/out/main.js:561:25999)
+[main 2026-07-07T17:02:46.009Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-07-07T17:02:46.011Z] update#setState disabled
+[main 2026-07-07T17:02:46.011Z] update#ctor - updates are disabled by the environment
+Started local extension host with pid 16756.
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+Loading development extension at c:\SourceCode\AI Context Optimizer
+Settings Sync: Account status changed from uninitialized to unavailable
+
+  Extension Test Suite
+    Γ£ö Sample test
+  TypeScriptParser
+    Γ£ö extracts class declarations
+    Γ£ö extracts abstract class
+    Γ£ö extracts interface declarations
+    Γ£ö extracts enum declarations
+    Γ£ö extracts const enum
+    Γ£ö extracts type alias
+    Γ£ö extracts named function declarations
+    Γ£ö extracts arrow function constants
+    Γ£ö extracts SCREAMING_CASE constants
+    Γ£ö extracts methods with public modifier (regression: Methods=0 fix)
+    Γ£ö extracts methods with multiple modifiers
+    Γ£ö does not extract bare functions as methods
+    Γ£ö extracts import paths
+    Γ£ö deduplicates symbols with the same name and kind
+    Γ£ö returns empty array for empty content
+    Γ£ö does not include TypeScript keywords as symbols
+    Γ£ö token estimation: symbol count reflects real file complexity
+  CSharpParser
+    Γ£ö extracts class declarations
+    Γ£ö extracts interface declarations
+    Γ£ö extracts enum declarations
+    Γ£ö extracts struct and record
+    Γ£ö extracts namespace
+    Γ£ö extracts using directives
+    Γ£ö extracts method declarations with access modifiers
+    Γ£ö returns empty array for empty content
+    Γ£ö does not include C# keywords as symbols
+  JsonParser
+    Γ£ö extracts top-level keys from an object
+    Γ£ö returns empty array for JSON arrays
+    Γ£ö returns empty array for null
+    Γ£ö returns empty array for malformed JSON
+    Γ£ö returns empty array for empty content
+    Γ£ö extracts keys from nested objects (top-level only)
+  MarkdownParser
+    Γ£ö extracts heading symbols
+    Γ£ö returns empty array for content with no headings
+    Γ£ö returns empty array for empty content
+  YamlParser
+    Γ£ö extracts top-level keys from YAML
+    Γ£ö returns empty array for empty content
+  Regression Suite
+    Γ£ö [RC2.1] TypeScriptParser: methods are extracted from class bodies
+    Γ£ö [RC2.1] TypeScriptParser: method extraction works for all modifier combinations
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+    Γ£ö [RC2.1] WorkspaceIndexerService: package-lock.json is excluded from the index (3827ms)
+    Γ£ö [RC2.1] WorkspaceIndexerService: node_modules is excluded (3171ms)
+    Γ£ö [RC2.1] WorkspaceIndexerService: out/ build output is excluded (2633ms)
+    Γ£ö [RC2.1] PipelineValidationService: healthy pipeline scores ΓëÑ 90 (Excellent)
+    Γ£ö [RC2.1] PipelineValidationService: score never exceeds 100
+    Γ£ö [RC2.1] IntentAnalysisService: BugFix prompt has confidence > 80%
+    Γ£ö [RC2.1] IntentAnalysisService: "Explain DependencyGraphService" ΓåÆ Learning
+    Γ£ö [RC2.1] IntentAnalysisService: "Refactor WorkspaceIndexerService" ΓåÆ Refactoring
+    Γ£ö [RC2.1] IntentAnalysisService: "Optimize PostgreSQL queries" ΓåÆ Performance
+    Γ£ö [RC2.1] RelevanceScorerService: dev-domain words are NOT stop words
+    Γ£ö [RC2.1] ContextAssemblyService: qualityScore is in the 0ΓÇô100 range
+  Pipeline Integration
+    Γ£ö Index ΓåÆ ContextAssembly: assembles a package from the real workspace (2658ms)
+    Γ£ö Index ΓåÆ ContextAssembly ΓåÆ Explainability pipeline works end-to-end (2577ms)
+    Γ£ö Intent ΓåÆ Relevance pipeline produces ranked keywords
+    Γ£ö Index ΓåÆ DependencyGraph pipeline builds a non-empty graph (2668ms)
+    Γ£ö ContextAssembly with zero candidates returns empty package
+    Γ£ö PipelineValidationService produces Good or better for a complete pipeline (2553ms)
+  SmartContextGenerationService
+    Γ£ö returns a non-null result
+    Γ£ö returns one SmartContextFile per included file
+    Γ£ö every file has a non-empty relativePath
+    Γ£ö every file has at least one section
+    Γ£ö summary is populated
+    Γ£ö qualityScore.overall is between 0 and 100
+    Γ£ö statistics.generationMs is non-negative
+    Γ£ö statistics.generatorsExecuted equals the number of injected generators
+    Γ£ö empty context package yields no files
+    Γ£ö null intentAnalysis does not crash
+    Γ£ö second call for the same request hits the cache
+    Γ£ö topN limits the number of files processed
+  PipelineValidationService
+    Γ£ö healthy pipeline with all stages completed ΓåÆ score ΓëÑ 90 (Excellent)
+    Γ£ö healthy pipeline is marked as healthy
+    Γ£ö all stages pass validation in a healthy request
+    Γ£ö one warning stage reduces score but keeps health ΓëÑ 75 (Good)
+    Γ£ö missing phase timing marks a stage as skipped
+    Γ£ö score is deduction-from-100 (regression: old formula gave too-high penalties)
+    Γ£ö all stages missing ΓåÆ Critical label (score < 35)
+    Γ£ö validation result contains one entry per pipeline stage
+    Γ£ö each stage result has a stage field
+    Γ£ö label thresholds are: ExcellentΓëÑ90, GoodΓëÑ75, FairΓëÑ55, PoorΓëÑ35, Critical<35
+    Γ£ö validation report has a valid validatedAt timestamp
+    Γ£ö cache hit ratio bonus is applied (higher for more cache hits)
+  IntentAnalysisService
+    Γ£ö detects BugFix intent for a SignalR reconnect prompt
+    Γ£ö detects Angular technology for SignalR reconnect prompt
+    Γ£ö detects SignalR technology for SignalR reconnect prompt
+    Γ£ö confidence is >80% for a rich BugFix prompt
+    Γ£ö BugFix wins over Learning for a "fix + explain why" prompt
+    Γ£ö detects Learning intent for an explain prompt
+    Γ£ö detect Learning for a how-to prompt
+    Γ£ö detects Refactoring intent for a refactor prompt
+    Γ£ö detects Refactoring for cleanup prompt
+    Γ£ö detects Performance intent for an optimize prompt
+    Γ£ö detects PostgreSQL technology for optimize queries prompt
+    Γ£ö detects FeatureDevelopment intent for a create/build prompt
+    Γ£ö detects Testing intent
+    Γ£ö returns Unknown intent for an empty prompt
+    Γ£ö returns Unknown intent for whitespace-only prompt
+    Γ£ö analysis result always has a valid analysedAt timestamp
+    Γ£ö analysis statistics report non-zero values for non-empty prompt
+    Γ£ö keywords array is non-empty for a descriptive prompt
+    Γ£ö respects maxKeywords limit
+  RelevanceScorerService
+    Γ£ö extracts meaningful keywords from a prompt
+    Γ£ö splits camelCase tokens
+    Γ£ö filters general stop words
+    Γ£ö does NOT filter dev-domain words (regression: stop-word fix)
+    Γ£ö returns empty array for empty input
+    Γ£ö deduplicates repeated tokens
+    Γ£ö minimum token length is 3 characters
+  WorkspaceIndexerService
+    Γ£ö indexes TypeScript files in the workspace (2600ms)
+    Γ£ö indexes JSON files in the workspace (2566ms)
+    Γ£ö indexes Markdown files in the workspace (2844ms)
+    Γ£ö excludes node_modules from the index (2655ms)
+    Γ£ö excludes package-lock.json from the index (regression: lock file fix) (2681ms)
+    Γ£ö excludes yarn.lock and pnpm-lock.yaml from the index (2718ms)
+    Γ£ö provides positive token estimates for TypeScript files (2723ms)
+    Γ£ö extracts class and interface symbols from TypeScript files (2675ms)
+    Γ£ö extracts method symbols from TypeScript files (regression: Methods=0 fix) (2736ms)
+    Γ£ö completes indexing and marks isIndexing=false afterwards (2634ms)
+    Γ£ö getIndex() returns the built index after rebuildIndex() (2702ms)
+    Γ£ö onIndexReady handler is called when index completes (3578ms)
+    Γ£ö index records builtAt timestamp (2753ms)
+    Γ£ö files in index have valid relative paths (no absolute paths) (2761ms)
+    Γ£ö excludes out/ build output directory (2736ms)
+    Γ£ö second buildIndex() call returns cached index without re-scanning (2561ms)
+  WorkspaceIndexerService
+    Γ£ö indexes TypeScript files in the workspace (2580ms)
+    Γ£ö indexes JSON files in the workspace (2591ms)
+    Γ£ö indexes Markdown files in the workspace (2609ms)
+    Γ£ö excludes node_modules from the index (2758ms)
+    Γ£ö excludes package-lock.json from the index (regression: lock file fix) (2774ms)
+    Γ£ö excludes yarn.lock and pnpm-lock.yaml from the index (2808ms)
+    Γ£ö provides positive token estimates for TypeScript files (2807ms)
+    Γ£ö extracts class and interface symbols from TypeScript files (2740ms)
+    Γ£ö extracts method symbols from TypeScript files (regression: Methods=0 fix) (2659ms)
+    Γ£ö completes indexing and marks isIndexing=false afterwards (2548ms)
+    Γ£ö getIndex() returns the built index after rebuildIndex() (2543ms)
+    Γ£ö onIndexReady handler is called when index completes (2586ms)
+    Γ£ö index records builtAt timestamp (2528ms)
+    Γ£ö files in index have valid relative paths (no absolute paths) (2615ms)
+    Γ£ö excludes out/ build output directory (2564ms)
+    Γ£ö second buildIndex() call returns cached index without re-scanning (2569ms)
+  ExplainabilityService
+    Γ£ö returns one explanation item per included file
+    Γ£ö every item has a non-empty relativePath
+    Γ£ö every item has at least one reason
+    Γ£ö every reason has a non-empty description
+    Γ£ö summary is populated with non-empty values
+    Γ£ö statistics.generationMs is non-negative
+    Γ£ö statistics.providersExecuted equals the number of injected providers
+    Γ£ö items are ordered by confidence descending
+    Γ£ö empty candidates list produces empty items
+    Γ£ö null intentAnalysis does not crash the service
+    Γ£ö second call for the same request hits the cache
+  DependencyGraphBuilderService
+    Γ£ö empty workspace produces an empty graph
+    Γ£ö getGraph() returns null before any build
+    Γ£ö each file produces a File node
+    Γ£ö class symbols produce Class nodes
+    Γ£ö interface symbols produce Interface nodes
+    Γ£ö method symbols produce Method nodes
+    Γ£ö Contains edges connect file nodes to their symbol nodes
+    Γ£ö import symbols produce Imports edges between files
+    Γ£ö graph has a non-empty builtAt timestamp
+    Γ£ö isBuilding() is false after rebuildGraph() completes
+    Γ£ö getGraph() returns a non-null graph after rebuildGraph()
+    Γ£ö buildGraph() returns cached result on second call
+    Γ£ö rebuildGraph() always produces a fresh graph
+    Γ£ö onGraphReady handler is called after rebuild
+    Γ£ö getStatistics() returns statistics after build
+    Γ£ö statistics elapsedMs is non-negative
+  ContextAssemblyService
+    Γ£ö assembles a package for a healthy request
+    Γ£ö included files match available candidates
+    Γ£ö total tokens do not exceed the available budget
+    Γ£ö budget-exhausted files are tracked in statistics
+    Γ£ö no file appears in multiple sections
+    Γ£ö statistics.duplicatesSkipped is populated
+    Γ£ö primary section appears before supporting sections
+    Γ£ö summary.qualityScore is between 0 and 100
+    Γ£ö summary.qualityScore reflects relevance of included files
+    Γ£ö assembledAt is a valid ISO timestamp
+    Γ£ö elapsedMs is non-negative
+    Γ£ö empty candidate list yields an empty package
+  CopilotIntegrationService
+    Γ£ö generates a non-empty prompt for Balanced style
+    Γ£ö generates a non-empty prompt for Minimal style
+    Γ£ö generates a non-empty prompt for Detailed style
+    Γ£ö sections array is non-empty
+    Γ£ö prompt contains the original user prompt text
+    Γ£ö markdown export starts with # Copilot Prompt
+    Γ£ö markdown export includes prompt content
+    Γ£ö json export produces valid JSON
+    Γ£ö json export contains fullPrompt field
+    Γ£ö json export contains statistics field
+    Γ£ö plaintext export contains no markdown ## headings
+    Γ£ö budget is respected ΓÇö low-priority sections excluded when tight
+    Γ£ö budgetUsagePct is between 0 and 100 for a reasonable request
+    Γ£ö statistics.generationMs is non-negative
+    Γ£ö statistics.sectionCount equals sections.length
+    Γ£ö generatedAt is a valid ISO timestamp
+    Γ£ö throws when no formatter is registered
+  CandidateAggregator
+    Γ£ö aggregates candidates from a single provider
+    Γ£ö aggregates candidates from multiple providers
+    Γ£ö merges duplicate candidates from different providers
+    Γ£ö mergedConfidence is the maximum across all sources
+    Γ£ö candidates are sorted descending by mergedConfidence
+    Γ£ö handles zero providers gracefully
+    Γ£ö provider that throws is recorded as failed and excluded from results
+    Γ£ö respects maxCandidates cap
+    Γ£ö statistics averageRetrievalConfidence is computed correctly
+    Γ£ö perProviderCounts reflects each provider output
+    Γ£ö cache is populated after first aggregation and hit on second
+  206 passing (2m)
+[main 2026-07-07T17:04:36.187Z] Extension host with pid 16756 exited with code: 0, signal: unknown.
+Exit code:   0

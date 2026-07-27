@@ -1,0 +1,445 @@
+{
+  "intents": [
+    {
+      "name": "BugFix",
+      "actionKeywords": ["fix", "fixing", "fixed", "repair", "resolve", "patch", "debug", "debugging", "correct", "troubleshoot"],
+      "keywords": ["bug", "issue", "error", "exception", "crash", "fail", "failure", "broken", "wrong", "incorrect", "problem", "defect", "regression"],
+      "confidence": 90
+    },
+    {
+      "name": "Refactoring",
+      "actionKeywords": ["refactor", "refactoring", "refactored", "restructure", "simplify", "cleanup", "clean", "rewrite", "reorganize", "improve", "enhance", "strengthen", "extract", "rename", "split", "merge"],
+      "keywords": ["solid", "dry", "clean code", "technical debt", "code quality", "maintainability"],
+      "confidence": 85
+    },
+    {
+      "name": "FeatureDevelopment",
+      "actionKeywords": ["create", "build", "implement", "implementing", "add", "develop", "generate", "introduce", "enable", "scaffold", "bootstrap"],
+      "keywords": ["new", "feature", "functionality", "support", "capability"],
+      "confidence": 85
+    },
+    {
+      "name": "Performance",
+      "actionKeywords": ["optimize", "optimizing", "optimized", "tune", "profile", "benchmark", "accelerate"],
+      "keywords": ["performance", "slow", "fast", "speed", "latency", "efficient", "throughput", "memory", "cpu", "bottleneck", "cache"],
+      "confidence": 80
+    },
+    {
+      "name": "CodeReview",
+      "actionKeywords": ["review", "reviewing", "inspect", "audit", "evaluate", "assess"],
+      "keywords": ["quality", "correctness", "best practices", "code smell", "convention"],
+      "confidence": 80
+    },
+    {
+      "name": "Architecture",
+      "actionKeywords": ["design", "designing", "architect", "architecting", "plan", "structure", "model"],
+      "keywords": ["architecture", "pattern", "system design", "diagram", "component", "module", "layer", "service"],
+      "confidence": 80
+    },
+    {
+      "name": "Testing",
+      "actionKeywords": ["test", "testing", "write test", "generate test", "mock", "verify", "validate", "assert", "cover"],
+      "keywords": ["unit", "integration", "spec", "xunit", "nunit", "jest", "mocha", "fixture", "coverage"],
+      "confidence": 85
+    },
+    {
+      "name": "Learning",
+      "actionKeywords": ["explain", "explaining", "understand", "describe", "clarify", "elaborate"],
+      "keywords": ["overview", "detail", "meaning", "example", "documentation", "concept", "how", "what", "why"],
+      "confidence": 75
+    },
+    {
+      "name": "Configuration",
+      "actionKeywords": ["configure", "setup", "install", "initialise", "initialize", "enable", "disable"],
+      "keywords": ["config", "setting", "settings", "environment", "env", "appsettings", "properties", "variable"],
+      "confidence": 80
+    },
+    {
+      "name": "Documentation",
+      "actionKeywords": ["document", "documenting", "annotate", "comment", "write docs"],
+      "keywords": ["readme", "wiki", "jsdoc", "xmldoc", "swagger", "openapi", "api docs"],
+      "confidence": 75
+    },
+    {
+      "name": "Security",
+      "actionKeywords": ["secure", "securing", "scan", "pentest", "harden", "mitigate", "sanitize", "encrypt"],
+      "keywords": ["security", "vulnerability", "auth", "authentication", "authorization", "permission", "access", "token", "injection", "xss", "csrf", "owasp", "secret", "credential"],
+      "confidence": 80
+    },
+    {
+      "name": "Deployment",
+      "actionKeywords": ["deploy", "deploying", "release", "publish", "ship", "rollout", "provision"],
+      "keywords": ["pipeline", "ci", "cd", "artifact", "container", "cluster", "rollback", "docker", "kubernetes"],
+      "confidence": 80
+    },
+    {
+      "name": "CodeNavigation",
+      "actionKeywords": ["find", "locate", "navigate", "browse", "where", "show", "list", "search"],
+      "keywords": ["file", "class", "method", "symbol", "reference", "usage", "definition"],
+      "confidence": 75
+    }
+  ],
+  "technologies": [
+    {
+      "name": "DotNet",
+      "keywords": ["dotnet", "csharp", "c#", "aspnet", "asp.net", "blazor", "maui", "xamarin", "nuget", "linq", "efcore"]
+    },
+    {
+      "name": "Angular",
+      "keywords": ["angular", "ngmodule", "ngcomponent", "directive", "rxjs", "observable", "ngrx", "injectable", "templateref"]
+    },
+    {
+      "name": "React",
+      "keywords": ["react", "jsx", "tsx", "usestate", "useeffect", "redux", "reactdom", "usecallback", "usememo", "hooks"]
+    },
+    {
+      "name": "SignalR",
+      "keywords": ["signalr", "hub", "hubconnection", "invoke", "realtime"]
+    },
+    {
+      "name": "Kafka",
+      "keywords": ["kafka", "topic", "producer", "consumer", "broker", "confluent", "partition", "offset"]
+    },
+    {
+      "name": "PostgreSQL",
+      "keywords": ["postgresql", "postgres", "psql", "pgadmin", "npgsql"]
+    },
+    {
+      "name": "Azure",
+      "keywords": ["azure", "cosmos", "blob", "servicebus", "functions", "apim", "aks", "azuredevops", "appservice"]
+    },
+    {
+      "name": "Docker",
+      "keywords": ["docker", "dockerfile", "compose", "registry", "dockerhub", "buildkit"]
+    },
+    {
+      "name": "Kubernetes",
+      "keywords": ["kubernetes", "k8s", "kubectl", "pod", "ingress", "helm", "namespace", "configmap"]
+    },
+    {
+      "name": "REST",
+      "keywords": ["rest", "api", "endpoint", "swagger", "openapi", "httpclient", "webhook", "restful"]
+    },
+    {
+      "name": "GraphQL",
+      "keywords": ["graphql", "resolver", "apollo", "mutation", "query", "subscription"]
+    },
+    {
+      "name": "SQL",
+      "keywords": ["sql", "select", "insert", "join", "migration", "stored procedure", "transaction"]
+    },
+    {
+      "name": "TypeScript",
+      "keywords": ["typescript", "tsconfig", "generics", "decorator", "type alias"]
+    },
+    {
+      "name": "JavaScript",
+      "keywords": ["javascript", "nodejs", "npm", "webpack", "babel", "eslint"]
+    },
+    {
+      "name": "JSON",
+      "keywords": ["json", "jsonobject", "serialize", "deserialize"]
+    },
+    {
+      "name": "YAML",
+      "keywords": ["yaml", "yml"]
+    }
+  ],
+  "operations": [
+    { "name": "Fix",       "keywords": ["fix", "repair", "resolve", "patch", "debug"] },
+    { "name": "Create",    "keywords": ["create", "new", "add", "generate", "scaffold"] },
+    { "name": "Update",    "keywords": ["update", "modify", "change", "edit", "alter"] },
+    { "name": "Delete",    "keywords": ["delete", "remove", "drop", "destroy"] },
+    { "name": "Optimize",  "keywords": ["optimize", "tune", "accelerate", "benchmark"] },
+    { "name": "Explain",   "keywords": ["explain", "describe", "clarify", "elaborate"] },
+    { "name": "Analyze",   "keywords": ["analyze", "check", "inspect", "audit"] },
+    { "name": "Find",      "keywords": ["find", "search", "locate", "lookup", "where"] },
+    { "name": "Refactor",  "keywords": ["refactor", "reorganize", "restructure", "simplify"] },
+    { "name": "Implement", "keywords": ["implement", "code", "develop", "write"] },
+    { "name": "Review",    "keywords": ["review", "evaluate", "assess"] },
+    { "name": "Debug",     "keywords": ["debug", "debugging", "troubleshoot", "diagnose"] },
+    { "name": "Design",    "keywords": ["design", "architect", "plan", "model"] },
+    { "name": "Document",  "keywords": ["document", "annotate", "comment"] },
+    { "name": "Validate",  "keywords": ["validate", "verify", "test"] },
+    { "name": "Rename",    "keywords": ["rename", "move", "relocate"] },
+    { "name": "Extract",   "keywords": ["extract", "separate"] },
+    { "name": "Split",     "keywords": ["split", "divide", "decompose"] },
+    { "name": "Merge",     "keywords": ["merge", "combine", "consolidate", "unify"] }
+  ],
+  "synonyms": [
+    { "canonical": "fix",       "synonyms": ["repair", "resolve", "correct", "patch", "debug", "troubleshoot"] },
+    { "canonical": "refactor",  "synonyms": ["refactoring", "refactored", "restructure", "clean up", "cleanup"] },
+    { "canonical": "optimize",  "synonyms": ["optimizing", "optimized", "optimise", "tune", "accelerate"] },
+    { "canonical": "review",    "synonyms": ["reviewing", "inspect", "audit", "evaluate", "assess"] },
+    { "canonical": "implement", "synonyms": ["implementing", "implementation"] },
+    { "canonical": "debug",     "synonyms": ["debugging", "diagnose", "troubleshoot"] },
+    { "canonical": "design",    "synonyms": ["designing", "architect", "architecting", "plan"] },
+    { "canonical": "improve",   "synonyms": ["improving", "improved", "enhance", "strengthen"] },
+    { "canonical": "explain",   "synonyms": ["explaining", "describe", "clarify", "elaborate", "detail"] },
+    { "canonical": "find",      "synonyms": ["search", "locate", "lookup", "browse", "navigate"] },
+    { "canonical": "create",    "synonyms": ["build", "make", "generate", "scaffold", "develop"] },
+    { "canonical": "delete",    "synonyms": ["remove", "drop", "destroy", "purge"] },
+    { "canonical": "update",    "synonyms": ["modify", "change", "edit", "alter", "revise"] }
+  ],
+  "stopWords": {
+    "words": [
+      "the", "a", "an", "please", "can", "could", "would", "should",
+      "help", "kindly", "i", "me", "my", "we", "our", "you", "your",
+      "it", "its", "this", "that", "these", "those",
+      "is", "are", "was", "were", "be", "been", "being",
+      "have", "has", "had", "do", "does", "did",
+      "will", "shall", "may", "might", "must", "need", "ought",
+      "to", "of", "in", "on", "at", "by", "for", "with", "about",
+      "as", "into", "and", "but", "or", "nor", "not", "so", "yet",
+      "than", "too", "very", "just", "also", "then", "now", "all",
+      "using", "via", "based", "related"
+    ]
+  },
+  "confidenceWeights": {
+    "actionMatch":     0.60,
+    "domainMatch":     0.25,
+    "technologyMatch": 0.10,
+    "contextBonus":    0.05
+  }
+}
+    {
+      "name": "FeatureDevelopment",
+      "keywords": ["create", "build", "implement", "add", "new", "develop", "feature", "functionality", "support", "introduce", "enable"],
+      "confidence": 85
+    },
+    {
+      "name": "Refactoring",
+      "keywords": ["refactor", "cleanup", "simplify", "restructure", "reorganize", "clean", "improve", "rewrite", "redesign", "extract", "rename"],
+      "confidence": 85
+    },
+    {
+      "name": "Performance",
+      "keywords": ["performance", "optimize", "slow", "fast", "speed", "latency", "efficient", "throughput", "memory", "cpu", "profil", "bottleneck", "cache"],
+      "confidence": 80
+    },
+    {
+      "name": "CodeNavigation",
+      "keywords": ["find", "where", "locate", "search", "navigate", "show", "list", "browse", "look", "which", "file"],
+      "confidence": 75
+    },
+    {
+      "name": "Learning",
+      "keywords": ["explain", "how", "what", "why", "understand", "learn", "describe", "example", "detail", "overview", "meaning"],
+      "confidence": 75
+    },
+    {
+      "name": "Configuration",
+      "keywords": ["configure", "config", "setting", "settings", "environment", "env", "setup", "install", "appsettings", "properties", "variable"],
+      "confidence": 80
+    },
+    {
+      "name": "Testing",
+      "keywords": ["test", "unit", "integration", "mock", "stub", "assert", "coverage", "spec", "xunit", "nunit", "jest", "mocha", "fixture", "verify"],
+      "confidence": 85
+    },
+    {
+      "name": "Documentation",
+      "keywords": ["document", "docs", "comment", "readme", "wiki", "api", "swagger", "jsdoc", "xmldoc", "annotate"],
+      "confidence": 75
+    },
+    {
+      "name": "Security",
+      "keywords": ["security", "vulnerability", "auth", "authentication", "authorization", "permission", "access", "token", "encrypt", "sanitize", "injection", "xss", "csrf", "owasp", "secret", "credential"],
+      "confidence": 90
+    },
+    {
+      "name": "Deployment",
+      "keywords": ["deploy", "release", "publish", "pipeline", "ci", "cd", "artifact", "container", "cluster", "rollout", "rollback", "provision"],
+      "confidence": 80
+    }
+  ],
+  "technologies": [
+    {
+      "name": "DotNet",
+      "keywords": ["dotnet", "csharp", "c#", "aspnet", "asp.net", "blazor", "maui", "xamarin", "nuget", "linq", "efcore"]
+    },
+    {
+      "name": "Angular",
+      "keywords": ["angular", "ngmodule", "ngcomponent", "directive", "rxjs", "observable", "ngrx", "injectable", "templateref"]
+    },
+    {
+      "name": "React",
+      "keywords": ["react", "jsx", "tsx", "usestate", "useeffect", "redux", "reactdom", "usecallback", "usememo", "hooks"]
+    },
+    {
+      "name": "SignalR",
+      "keywords": ["signalr", "hub", "hubconnection", "invoke", "on", "realtime"]
+    },
+    {
+      "name": "Kafka",
+      "keywords": ["kafka", "topic", "producer", "consumer", "broker", "confluent", "partition", "offset"]
+    },
+    {
+      "name": "PostgreSQL",
+      "keywords": ["postgresql", "postgres", "psql", "pgadmin", "npgsql"]
+    },
+    {
+      "name": "Azure",
+      "keywords": ["azure", "cosmos", "blob", "servicebus", "functions", "apim", "aks", "azuredevops", "appservice"]
+    },
+    {
+      "name": "Docker",
+      "keywords": ["docker", "dockerfile", "compose", "registry", "dockerhub", "buildkit"]
+    },
+    {
+      "name": "Kubernetes",
+      "keywords": ["kubernetes", "k8s", "kubectl", "pod", "deployment", "ingress", "helm", "namespace", "configmap"]
+    },
+    {
+      "name": "REST",
+      "keywords": ["rest", "api", "endpoint", "swagger", "openapi", "httpclient", "webhook", "restful"]
+    },
+    {
+      "name": "GraphQL",
+      "keywords": ["graphql", "mutation", "subscription", "resolver", "schema", "apollo"]
+    },
+    {
+      "name": "SQL",
+      "keywords": ["sql", "select", "insert", "update", "delete", "join", "where", "index", "stored", "procedure", "migration", "efcore"]
+    },
+    {
+      "name": "JSON",
+      "keywords": ["json", "jsonobject", "serialize", "deserialize", "jsonschema", "payload", "newtonsoft", "systemtextjson"]
+    },
+    {
+      "name": "YAML",
+      "keywords": ["yaml", "yml"]
+    },
+    {
+      "name": "TypeScript",
+      "keywords": ["typescript", "tsc", "tsconfig", "interface", "generics", "decorator", "readonly", "namespace", "enum"]
+    },
+    {
+      "name": "JavaScript",
+      "keywords": ["javascript", "nodejs", "npm", "yarn", "webpack", "vite", "eslint", "commonjs", "esmodule"]
+    }
+  ],
+  "operations": [
+    {
+      "name": "Fix",
+      "keywords": ["fix", "repair", "resolve", "patch", "correct", "debug", "hotfix"]
+    },
+    {
+      "name": "Create",
+      "keywords": ["create", "new", "add", "generate", "build", "make", "scaffold"]
+    },
+    {
+      "name": "Update",
+      "keywords": ["update", "modify", "change", "edit", "alter", "revise", "amend", "upgrade"]
+    },
+    {
+      "name": "Delete",
+      "keywords": ["delete", "remove", "drop", "destroy", "purge", "clean"]
+    },
+    {
+      "name": "Optimize",
+      "keywords": ["optimize", "improve", "speed", "accelerate", "enhance", "tune", "streamline"]
+    },
+    {
+      "name": "Explain",
+      "keywords": ["explain", "describe", "document", "clarify", "elaborate", "detail"]
+    },
+    {
+      "name": "Analyze",
+      "keywords": ["analyze", "analyse", "check", "inspect", "review", "audit", "investigate"]
+    },
+    {
+      "name": "Find",
+      "keywords": ["find", "search", "locate", "lookup", "where", "show", "list", "browse"]
+    },
+    {
+      "name": "Generate",
+      "keywords": ["generate", "scaffold", "boilerplate", "template", "autogenerate"]
+    },
+    {
+      "name": "Compare",
+      "keywords": ["compare", "diff", "difference", "versus", "vs"]
+    },
+    {
+      "name": "Refactor",
+      "keywords": ["refactor", "reorganize", "restructure", "simplify", "cleanup", "extract"]
+    },
+    {
+      "name": "Navigate",
+      "keywords": ["navigate", "go", "jump", "browse", "open"]
+    },
+    {
+      "name": "Implement",
+      "keywords": ["implement", "code", "develop", "write", "build", "program"]
+    }
+  ],
+  "synonyms": [
+    {
+      "canonical": "fix",
+      "synonyms": ["repair", "resolve", "correct", "patch", "debug", "troubleshoot", "mend", "fails", "failing", "failed", "broken", "reconnect", "doesn"]
+    },
+    {
+      "canonical": "performance",
+      "synonyms": ["speed", "latency", "optimization", "throughput", "efficiency", "fast", "slow"]
+    },
+    {
+      "canonical": "find",
+      "synonyms": ["search", "locate", "lookup", "browse", "navigate", "look"]
+    },
+    {
+      "canonical": "create",
+      "synonyms": ["build", "make", "generate", "scaffold", "develop", "write"]
+    },
+    {
+      "canonical": "delete",
+      "synonyms": ["remove", "drop", "destroy", "purge", "erase"]
+    },
+    {
+      "canonical": "update",
+      "synonyms": ["modify", "change", "edit", "alter", "revise", "amend", "upgrade"]
+    },
+    {
+      "canonical": "explain",
+      "synonyms": ["describe", "clarify", "document", "elaborate", "detail", "show"]
+    },
+    {
+      "canonical": "analyze",
+      "synonyms": ["analyse", "check", "inspect", "review", "audit", "investigate", "examine", "diagnose", "trace", "profile"]
+    },
+    {
+      "canonical": "refactor",
+      "synonyms": ["cleanup", "simplify", "restructure", "reorganize", "clean", "rewrite"]
+    },
+    {
+      "canonical": "implement",
+      "synonyms": ["code", "program", "develop", "write", "build"]
+    }
+  ],
+  "stopWords": {
+    "words": [
+      "the", "a", "an", "please", "can", "could", "would", "should",
+      "help", "kindly", "i", "me", "my", "we", "our", "you", "your",
+      "it", "its", "this", "that", "these", "those",
+      "is", "are", "was", "were", "be", "been", "being",
+      "have", "has", "had", "do", "does", "did",
+      "will", "shall", "may", "might", "must", "need", "ought",
+      "to", "of", "in", "on", "at", "by", "for", "with", "about",
+      "as", "into", "through", "during", "before", "after",
+      "above", "below", "between", "among",
+      "and", "but", "or", "nor", "so", "yet",
+      "both", "either", "neither", "not", "only", "own", "same",
+      "than", "too", "very", "just", "because", "if", "while",
+      "although", "however", "therefore", "also", "then", "now",
+      "here", "there", "when", "where", "which", "who", "whom", "how",
+      "all", "each", "every", "more", "most", "other", "some", "such",
+      "no", "up", "out"
+    ]
+  },
+  "confidenceWeights": {
+    "intentMatch":     0.50,
+    "technologyMatch": 0.20,
+    "operationMatch":  0.15,
+    "entityMatch":     0.10,
+    "keywordQuality":  0.05
+  }
+}
