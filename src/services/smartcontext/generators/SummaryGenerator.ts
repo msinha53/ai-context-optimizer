@@ -50,8 +50,11 @@ export class SummaryGenerator implements ISmartContextGenerator {
             lines.push(`Symbols: ${symbols.join(', ')}`);
         }
 
-        // Stats
-        lines.push(`Lines: ${contextFile.lineCount} | Tokens: ~${contextFile.estimatedTokens} | Score: ${contextFile.relevanceScore}`);
+        // Stats: show both budget-charged and original tokens for summarized files.
+        const tokenDisplay = contextFile.isSummarized && contextFile.originalEstimatedTokens > contextFile.estimatedTokens
+            ? `~${contextFile.estimatedTokens} (summary of ~${contextFile.originalEstimatedTokens})`
+            : `~${contextFile.estimatedTokens}`;
+        lines.push(`Lines: ${contextFile.lineCount} | Tokens: ${tokenDisplay} | Score: ${contextFile.relevanceScore}`);
 
         const content = lines.join('\n');
         return {

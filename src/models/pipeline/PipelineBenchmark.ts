@@ -8,6 +8,7 @@ export interface PipelineBenchmark {
     readonly intentAnalysisMs:      number;
     readonly keywordExtractionMs:   number;
     readonly candidateGenerationMs: number;
+    readonly semanticDiscoveryMs:   number;
     readonly relevanceRankingMs:    number;
     readonly contextAssemblyMs:     number;
     readonly explainabilityMs:      number;

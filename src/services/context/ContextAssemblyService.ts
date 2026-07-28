@@ -302,6 +302,7 @@ export class ContextAssemblyService implements IContextAssemblyService {
                 fileName:       file.fileName,
                 language:       file.language,
                 estimatedTokens: tokenCost,
+                originalEstimatedTokens: rawTokens,
                 inclusionReason: sectionType,
                 relevanceScore:  result.finalScore,
                 confidence:      result.confidence,

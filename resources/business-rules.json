@@ -1,0 +1,91 @@
+{
+  "vocabulary": [
+    {
+      "canonical": "upload",
+      "synonyms": ["import", "browse", "dragdrop", "multipart", "file"],
+      "expansions": ["uploader", "dialog", "request", "controller", "service", "repository", "parser", "settings"]
+    },
+    {
+      "canonical": "authentication",
+      "synonyms": ["login", "signin", "auth"],
+      "expansions": ["jwt", "oauth", "okta", "identity", "provider", "controller", "guard", "session"]
+    },
+    {
+      "canonical": "realtime",
+      "synonyms": ["signalr", "websocket", "stream", "reconnect"],
+      "expansions": ["hub", "connection", "manager", "subscription", "event"]
+    },
+    {
+      "canonical": "database",
+      "synonyms": ["sql", "postgres", "postgresql", "query"],
+      "expansions": ["entity", "repository", "migration", "dbcontext", "data"]
+    },
+    {
+      "canonical": "las",
+      "synonyms": ["logascii"],
+      "expansions": ["import", "parser", "well", "log", "curve"]
+    },
+    {
+      "canonical": "trajectory",
+      "synonyms": ["wellpath", "survey"],
+      "expansions": ["calculation", "interpolation", "azimuth", "inclination"]
+    },
+    {
+      "canonical": "signalr",
+      "synonyms": ["realtime", "websocket", "stream"],
+      "expansions": ["hub", "reconnect", "connection", "manager"]
+    },
+    {
+      "canonical": "unt",
+      "synonyms": ["unitized", "untfile"],
+      "expansions": ["upload", "import", "parser", "file", "trajectory", "log", "channel", "wellbore"]
+    },
+    {
+      "canonical": "witsml",
+      "synonyms": ["etp"],
+      "expansions": ["well", "wellbore", "trajectory", "mudlog", "channel"]
+    }
+  ],
+  "featureUnderstanding": {
+    "features": [
+      {
+        "name": "Upload",
+        "keywords": ["upload", "import", "browse", "dragdrop", "multipart", "file"]
+      },
+      {
+        "name": "Authentication",
+        "keywords": ["authentication", "auth", "login", "signin", "jwt", "oauth", "okta", "identity"]
+      },
+      {
+        "name": "Realtime Communication",
+        "keywords": ["signalr", "websocket", "stream", "reconnect", "hub"]
+      },
+      {
+        "name": "Database",
+        "keywords": ["sql", "postgres", "postgresql", "entity", "repository", "query", "database"]
+      }
+    ],
+    "entityTerms": ["unt", "las", "witsml", "etp", "trajectory", "well", "wellbore", "mudlog", "channel"],
+    "operationTerms": ["improve", "fix", "optimize", "refactor", "review", "enhance", "update"]
+  },
+  "signalWeights": {
+    "keywordSimilarity": 0.18,
+    "filenameSimilarity": 0.16,
+    "folderSimilarity": 0.11,
+    "classNameSimilarity": 0.1,
+    "methodSimilarity": 0.08,
+    "symbolSimilarity": 0.07,
+    "configurationSimilarity": 0.06,
+    "dependencyGraphSimilarity": 0.12,
+    "crossLayerSimilarity": 0.06,
+    "businessVocabularySimilarity": 0.06
+  },
+  "crossLayerRules": {
+    "frontendFolders": ["src/app", "components", "ui", "web", "frontend"],
+    "backendFolders": ["api", "backend", "server", "controllers", "services", "domain", "application"],
+    "frontendFileHints": ["component", "view", "module", "page"],
+    "backendFileHints": ["controller", "service", "handler", "repository"],
+    "relationshipChain": ["component", "service", "controller", "dto", "repository", "parser", "settings"],
+    "relationshipTerms": ["component", "dialog", "service", "controller", "request", "dto", "repository", "parser", "settings", "config"]
+  }
+}

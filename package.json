@@ -1,10 +1,10 @@
 {
   "name": "ai-context-optimizer",
-  "displayName": "AI Context Optimizer",
+  "displayName": "AI Context Optimizer for Copilot",
   "description": "Enterprise AI Context Optimization for GitHub Copilot, ChatGPT, Claude, Gemini and other LLMs. Automatically analyzes workspace, dependencies, intent, relevance, token budget and generates AI-ready prompts.",
-  "version": "1.0.0-pre.1",
+  "version": "1.0.1",
   "preview": true,
-  "publisher": "msinha",
+  "publisher": "msinha53",
   "license": "MIT",
   "icon": "images/icon.png",
   "keywords": [

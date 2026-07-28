@@ -137,6 +137,36 @@ export function getDashboardScript(): string {
         prepClipboardStatus: el('prep-clipboard-status'),
         prepClipboardTime:   el('prep-clipboard-time'),
         btnRunAIPipeline:   el('btn-run-ai-pipeline'),
+        // Semantic Discovery
+        sdEmpty:            el('sd-empty'),
+        sdResults:          el('sd-results'),
+        sdTime:             el('sd-time'),
+        sdCandidates:       el('sd-candidates'),
+        sdExpanded:         el('sd-expanded'),
+        sdVocab:            el('sd-vocab'),
+        sdEntity:           el('sd-entity'),
+        sdFolder:           el('sd-folder'),
+        sdDep:              el('sd-dep'),
+        sdCross:            el('sd-cross'),
+        sdNamespace:        el('sd-namespace'),
+        sdTechnology:       el('sd-technology'),
+        sdDomain:           el('sd-domain'),
+        sdSignals:          el('sd-signals'),
+        sdCrossLinks:       el('sd-cross-links'),
+        sdTimestamp:        el('sd-timestamp'),
+        // Feature Understanding
+        fuEmpty:            el('fu-empty'),
+        fuResults:          el('fu-results'),
+        fuFeature:          el('fu-feature'),
+        fuEntity:           el('fu-entity'),
+        fuTime:             el('fu-time'),
+        fuCandidates:       el('fu-candidates'),
+        fuTechnologies:     el('fu-technologies'),
+        fuOperations:       el('fu-operations'),
+        fuVocabulary:       el('fu-vocabulary'),
+        fuSignals:          el('fu-signals'),
+        fuCrossLinks:       el('fu-cross-links'),
+        fuTimestamp:        el('fu-timestamp'),
         // Intent Analysis
         intentEmpty:         el('intent-empty'),
         intentResults:       el('intent-results'),
@@ -203,7 +233,7 @@ export function getDashboardScript(): string {
         };
     }
 
-    var state = vscode.getState() || { stats: emptyStats(), history: [], workspaceAnalysis: null, contextBuild: null, semanticIndex: null, dependencyGraph: null, intentAnalysis: null, entityAnalysis: null, explainability: null, smartContext: null, preparedPromptClipboard: null };
+    var state = vscode.getState() || { stats: emptyStats(), history: [], workspaceAnalysis: null, contextBuild: null, semanticIndex: null, dependencyGraph: null, semanticDiscovery: null, featureUnderstanding: null, intentAnalysis: null, entityAnalysis: null, explainability: null, smartContext: null, preparedPromptClipboard: null };
 
     // Paint instantly from persisted state (before 'init' arrives)
     applyStats(state.stats);
@@ -214,6 +244,8 @@ export function getDashboardScript(): string {
     applySemanticIndex(state.semanticIndex);
     applyDependencyGraph(state.dependencyGraph);
     if (state.intentAnalysis)  { applyIntentAnalysis(state.intentAnalysis); }
+    if (state.semanticDiscovery) { applySemanticDiscovery(state.semanticDiscovery); }
+    if (state.featureUnderstanding) { applyFeatureUnderstanding(state.featureUnderstanding); }
     if (state.entityAnalysis)   { applyEntityAnalysis(state.entityAnalysis); }
     if (state.explainability)  { applyExplainability(state.explainability); }
     if (state.smartContext)    { applySmartContext(state.smartContext); }
@@ -229,7 +261,7 @@ export function getDashboardScript(): string {
         var msg = event.data;
 
         if (msg.type === 'init') {
-            state = { stats: msg.state.stats, history: msg.state.history, workspaceAnalysis: msg.state.workspaceAnalysis, contextBuild: msg.state.contextBuild, semanticIndex: msg.state.semanticIndex, dependencyGraph: msg.state.dependencyGraph, contextPackage: msg.state.contextPackage || null, candidatePipeline: msg.state.candidatePipeline || null, aiPipeline: msg.state.aiPipeline || null, intentAnalysis: msg.state.intentAnalysis || null, entityAnalysis: msg.state.entityAnalysis || null, explainability: msg.state.explainability || null, smartContext: msg.state.smartContext || null, preparedPromptClipboard: msg.state.preparedPromptClipboard || null, pipelineValidation: msg.state.pipelineValidation || null, copilotPrompt: msg.state.copilotPrompt || null };
+            state = { stats: msg.state.stats, history: msg.state.history, workspaceAnalysis: msg.state.workspaceAnalysis, contextBuild: msg.state.contextBuild, semanticIndex: msg.state.semanticIndex, dependencyGraph: msg.state.dependencyGraph, contextPackage: msg.state.contextPackage || null, candidatePipeline: msg.state.candidatePipeline || null, aiPipeline: msg.state.aiPipeline || null, semanticDiscovery: msg.state.semanticDiscovery || null, featureUnderstanding: msg.state.featureUnderstanding || null, intentAnalysis: msg.state.intentAnalysis || null, entityAnalysis: msg.state.entityAnalysis || null, explainability: msg.state.explainability || null, smartContext: msg.state.smartContext || null, preparedPromptClipboard: msg.state.preparedPromptClipboard || null, pipelineValidation: msg.state.pipelineValidation || null, copilotPrompt: msg.state.copilotPrompt || null };
             applyStats(state.stats);
             applyHistory(state.history);
             applyWorkspace(state.workspaceAnalysis);
@@ -239,6 +271,8 @@ export function getDashboardScript(): string {
             applyContextPackage(state.contextPackage);
             applyCandidatePipeline(state.candidatePipeline);
             applyAIPipeline(state.aiPipeline);
+            applySemanticDiscovery(state.semanticDiscovery);
+            applyFeatureUnderstanding(state.featureUnderstanding);
             applyIntentAnalysis(state.intentAnalysis);
             applyEntityAnalysis(state.entityAnalysis);
             applyExplainability(state.explainability);
@@ -259,7 +293,16 @@ export function getDashboardScript(): string {
             applyLastOptimization(state.history);
 
         } else if (msg.type === 'historyCleared') {
-            state = { stats: emptyStats(), history: [], workspaceAnalysis: state.workspaceAnalysis, contextBuild: state.contextBuild };
+            state = {
+                stats: emptyStats(),
+                history: [],
+                workspaceAnalysis: state.workspaceAnalysis,
+                contextBuild: state.contextBuild,
+                semanticIndex: state.semanticIndex,
+                dependencyGraph: state.dependencyGraph,
+                semanticDiscovery: state.semanticDiscovery,
+                featureUnderstanding: state.featureUnderstanding,
+            };
             applyStats(state.stats);
             applyHistory(state.history);
 
@@ -320,6 +363,14 @@ export function getDashboardScript(): string {
         } else if (msg.type === 'aiPipelineCompleted') {
             state.aiPipeline = msg.summary;
             applyAIPipeline(state.aiPipeline);
+
+        } else if (msg.type === 'semanticDiscoveryCompleted') {
+            state.semanticDiscovery = msg.summary;
+            applySemanticDiscovery(state.semanticDiscovery);
+
+        } else if (msg.type === 'featureUnderstandingCompleted') {
+            state.featureUnderstanding = msg.summary;
+            applyFeatureUnderstanding(state.featureUnderstanding);
 
         } else if (msg.type === 'intentAnalysisCompleted') {
             state.intentAnalysis = msg.summary;
@@ -1243,6 +1294,83 @@ export function getDashboardScript(): string {
             }
 
             dom.aiPipeReasons.appendChild(row);
+        }
+    }
+
+    function applySemanticDiscovery(summary) {
+        if (!dom.sdEmpty) { return; }
+
+        if (!summary) {
+            dom.sdEmpty.style.display = '';
+            if (dom.sdResults) { dom.sdResults.style.display = 'none'; }
+            return;
+        }
+
+        dom.sdEmpty.style.display = 'none';
+        if (dom.sdResults) { dom.sdResults.style.display = ''; }
+
+        if (dom.sdTime) { dom.sdTime.textContent = (summary.durationMs || 0) + 'ms'; }
+        if (dom.sdCandidates) { dom.sdCandidates.textContent = fmt(summary.candidateCount || 0); }
+        if (dom.sdExpanded) { dom.sdExpanded.textContent = fmt(summary.expandedKeywordCount || 0); }
+        if (dom.sdVocab) { dom.sdVocab.textContent = fmt(summary.businessVocabularyMatches || 0); }
+        if (dom.sdEntity) { dom.sdEntity.textContent = fmt(summary.businessEntityMatches || 0); }
+        if (dom.sdFolder) { dom.sdFolder.textContent = fmt(summary.folderMatches || 0); }
+        if (dom.sdDep) { dom.sdDep.textContent = fmt(summary.dependencyMatches || 0); }
+        if (dom.sdCross) { dom.sdCross.textContent = fmt(summary.crossLayerMatches || 0); }
+        if (dom.sdNamespace) { dom.sdNamespace.textContent = fmt(summary.namespaceMatches || 0); }
+        if (dom.sdTechnology) { dom.sdTechnology.textContent = fmt(summary.technologyMatches || 0); }
+        if (dom.sdDomain) { dom.sdDomain.textContent = fmt(summary.domainMatches || 0); }
+        if (dom.sdTimestamp && summary.ranAt) {
+            dom.sdTimestamp.textContent = 'Ran ' + formatTime(summary.ranAt);
+        }
+
+        renderAIPipelineChips(dom.sdSignals, summary.discoverySignals || [], 'No active semantic signals');
+        renderRelationshipRows(dom.sdCrossLinks, summary.crossLayerRelationships || [], 'No cross-layer links detected');
+    }
+
+    function applyFeatureUnderstanding(summary) {
+        if (!dom.fuEmpty) { return; }
+
+        if (!summary) {
+            dom.fuEmpty.style.display = '';
+            if (dom.fuResults) { dom.fuResults.style.display = 'none'; }
+            return;
+        }
+
+        dom.fuEmpty.style.display = 'none';
+        if (dom.fuResults) { dom.fuResults.style.display = ''; }
+
+        if (dom.fuFeature) { dom.fuFeature.textContent = summary.detectedFeature || 'General'; }
+        if (dom.fuEntity) { dom.fuEntity.textContent = summary.detectedBusinessEntity || 'None'; }
+        if (dom.fuTime) { dom.fuTime.textContent = (summary.discoveryTimeMs || 0) + 'ms'; }
+        if (dom.fuCandidates) { dom.fuCandidates.textContent = fmt(summary.candidateCount || 0); }
+        if (dom.fuTimestamp && summary.analysedAt) {
+            dom.fuTimestamp.textContent = 'Analysed ' + formatTime(summary.analysedAt);
+        }
+
+        renderAIPipelineChips(dom.fuTechnologies, summary.detectedTechnologies || [], 'No technologies detected');
+        renderAIPipelineChips(dom.fuOperations, summary.detectedOperations || [], 'No operations detected');
+        renderAIPipelineChips(dom.fuVocabulary, summary.businessVocabularyMatches || [], 'No business vocabulary matches');
+        renderAIPipelineChips(dom.fuSignals, summary.discoverySignals || [], 'No discovery signals yet');
+        renderRelationshipRows(dom.fuCrossLinks, summary.crossLayerRelationships || [], 'No cross-layer links detected');
+    }
+
+    function renderRelationshipRows(container, rows, emptyText) {
+        if (!container) { return; }
+        container.innerHTML = '';
+        if (!rows || rows.length === 0) {
+            var empty = document.createElement('span');
+            empty.className = 'file-meta';
+            empty.textContent = emptyText;
+            container.appendChild(empty);
+            return;
+        }
+
+        for (var i = 0; i < rows.length && i < 12; i++) {
+            var row = document.createElement('div');
+            row.className = 'entity-score-row';
+            row.textContent = rows[i];
+            container.appendChild(row);
         }
     }
 

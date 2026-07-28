@@ -6,6 +6,7 @@
  */
 export enum CandidateSourceType {
     Keyword       = 'Keyword',
+    Semantic      = 'Semantic',
     Dependency    = 'Dependency',
     FileName      = 'FileName',
     Configuration = 'Configuration',

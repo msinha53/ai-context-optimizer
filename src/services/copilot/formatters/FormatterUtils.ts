@@ -115,7 +115,10 @@ export function buildSelectedFilesSection(
     for (const f of shown) {
         const role = roleMap?.get(f.relativePath);
         const label = role !== undefined ? ` [${role}]` : (f.inclusionReason ? ` [${f.inclusionReason}]` : '');
-        lines.push(`- \`${f.relativePath}\`${label}`);
+        const tokenHint = f.isSummarized && f.originalEstimatedTokens > f.estimatedTokens
+            ? ` (~${f.estimatedTokens} used, summary of ~${f.originalEstimatedTokens})`
+            : (f.estimatedTokens > 0 ? ` (~${f.estimatedTokens})` : '');
+        lines.push(`- \`${f.relativePath}\`${label}${tokenHint}`);
     }
     if (files.length > maxFiles) {
         lines.push(`- *…and ${files.length - maxFiles} more files*`);

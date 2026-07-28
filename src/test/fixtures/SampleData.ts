@@ -105,6 +105,7 @@ export function makeContextFile(file: WorkspaceFileSummary, score = 80): Context
         fileName:        file.fileName,
         language:        file.language,
         estimatedTokens: file.estimatedTokenCount,
+        originalEstimatedTokens: file.estimatedTokenCount,
         inclusionReason: 'primary',
         relevanceScore:  score,
         confidence:      score,

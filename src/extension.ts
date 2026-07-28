@@ -55,6 +55,11 @@ import { AIRelevanceOrchestrator }    from './services/orchestrator/AIRelevanceO
 import { IAIRelevanceOrchestrator }   from './interfaces/orchestrator/IAIRelevanceOrchestrator';
 import { EntityMatchService }         from './services/relevance/EntityMatchService';
 import { DependencyAwareRanker }      from './services/relevance/DependencyAwareRanker';
+import { BusinessVocabularyProvider } from './services/semantic/BusinessVocabularyProvider';
+import { WorkspaceSemanticIndex }     from './services/semantic/WorkspaceSemanticIndex';
+import { SemanticCandidateDiscoveryService } from './services/semantic/SemanticCandidateDiscoveryService';
+import { ISemanticCandidateDiscoveryService } from './interfaces/semantic/ISemanticCandidateDiscoveryService';
+import { FeatureUnderstandingService } from './services/semantic/FeatureUnderstandingService';
 import { ISmartContextGenerationService } from './interfaces/smartcontext/ISmartContextGenerationService';
 import { SmartContextGenerationService }  from './services/smartcontext/SmartContextGenerationService';
 import { SmartContextCache }              from './services/smartcontext/SmartContextCache';
@@ -235,6 +240,20 @@ export function activate(context: vscode.ExtensionContext): void {
     ];
     const candidateAggregator = new CandidateAggregator(candidateProviders, candidateCache, logger);
 
+    // Semantic Candidate Discovery (Sprint 3.3.4)
+    const businessVocabularyProvider = new BusinessVocabularyProvider(resourcesPath, logger);
+    const featureUnderstandingService = new FeatureUnderstandingService(businessVocabularyProvider, logger);
+    const workspaceSemanticIndex     = new WorkspaceSemanticIndex(queryService);
+    const semanticDiscoveryService: ISemanticCandidateDiscoveryService =
+        new SemanticCandidateDiscoveryService(
+            queryService,
+            depQueryService,
+            businessVocabularyProvider,
+            featureUnderstandingService,
+            workspaceSemanticIndex,
+            logger,
+        );
+
     // Intent Analysis Engine (Sprint 3.3.2)
     const intentConfigProvider      = new IntentRuleConfigurationProvider(resourcesPath, logger);
     const intentRuleEngine          = new IntentRuleEngine(intentConfigProvider);
@@ -298,6 +317,7 @@ export function activate(context: vscode.ExtensionContext): void {
         intentAnalysisService,
         relevanceScorer,
         candidateAggregator,
+        semanticDiscoveryService,
         relevanceEngine,
         contextAssemblyService,
         queryService,

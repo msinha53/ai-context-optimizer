@@ -153,7 +153,7 @@ export class SmartContextGenerationService implements ISmartContextGenerationSer
             });
 
         const estimatedTokens = sections.reduce((n, s) => n + s.tokens, 0);
-        const originalTokens  = ctxFile.estimatedTokens;
+        const originalTokens  = ctxFile.originalEstimatedTokens;
         const reductionPct    = originalTokens > 0
             ? Math.max(0, Math.min(100, (1 - estimatedTokens / originalTokens) * 100))
             : 0;

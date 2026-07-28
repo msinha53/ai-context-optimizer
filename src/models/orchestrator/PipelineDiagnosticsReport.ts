@@ -17,6 +17,8 @@ export interface PhaseTimings {
     readonly keywordExtractionMs: number;
     /** Phase 2 — Candidate Generation (ms). */
     readonly candidateRetrievalMs: number;
+    /** Phase 2.5 — Semantic Candidate Discovery (ms). */
+    readonly semanticDiscoveryMs: number;
     /** Phase 3 — Relevance Ranking (ms). */
     readonly rankingMs: number;
     /** Phase 3.5 — Entity Re-ranking (ms). */

@@ -15,6 +15,7 @@ import { PipelineDiagnosticsReport } from './PipelineDiagnosticsReport';
 import { ContextBudgetStrategyResult } from '../context/ContextBudgetStrategyResult';
 import { FileRole }                  from '../relevance/FileRole';
 import { DependencyChainResult }     from '../context/DependencyChain';
+import { SemanticDiscoveryResult }   from '../semantic/SemanticDiscoveryResult';
 
 /**
  * The complete output of a single AIRelevanceOrchestrator.run() call.
@@ -31,6 +32,8 @@ export interface AIResponse {
     readonly keywords:         string[];
     /** Merged, deduplicated candidates from all registered providers. */
     readonly candidates:       Candidate[];
+    /** Semantic expansion candidates discovered before ranking. */
+    readonly semanticDiscovery: SemanticDiscoveryResult | null;
     /** Candidates scored and sorted descending by finalScore. */
     readonly rankedCandidates: ScoringResult[];
     /** Token-budgeted context package assembled from ranked candidates. */

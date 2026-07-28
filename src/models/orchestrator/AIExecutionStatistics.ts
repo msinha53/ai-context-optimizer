@@ -11,6 +11,8 @@ export interface AIExecutionStatistics {
     readonly keywordExtractionMs:  number;
     /** Time to execute all candidate providers and merge results. */
     readonly candidateRetrievalMs: number;
+    /** Time to run semantic candidate discovery expansion. */
+    readonly semanticDiscoveryMs:  number;
     /** Time to build the relevance context and score all candidates. */
     readonly rankingMs:            number;
     /** Time to assemble and budget the context package. */

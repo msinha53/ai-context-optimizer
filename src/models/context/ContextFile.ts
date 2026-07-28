@@ -36,6 +36,8 @@ export interface ContextFile {
     readonly language:         string;
     /** Estimated token cost charged against the budget. */
     readonly estimatedTokens:  number;
+    /** Original estimated token count before any summary compression. */
+    readonly originalEstimatedTokens: number;
     /** Section category this file belongs to. */
     readonly inclusionReason:  ContextSectionType;
     /** Relevance score 0–100 from the scoring engine. */

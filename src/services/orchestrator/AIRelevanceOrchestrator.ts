@@ -6,6 +6,7 @@ import { IWorkspaceQueryService }    from '../../interfaces/query/IWorkspaceQuer
 import { IIntentAnalysisService }    from '../../interfaces/intent/IIntentAnalysisService';
 import { IExplainabilityService }    from '../../interfaces/explainability/IExplainabilityService';
 import { ISmartContextGenerationService }  from '../../interfaces/smartcontext/ISmartContextGenerationService';
+import { ISemanticCandidateDiscoveryService } from '../../interfaces/semantic/ISemanticCandidateDiscoveryService';
 import { IPipelineValidationService }      from '../../interfaces/pipeline/IPipelineValidationService';
 import { PipelineStage }                   from '../../models/pipeline/PipelineStage';
 import { IRelevanceScorerService }   from '../../models/IRelevanceScorerService';
@@ -29,10 +30,14 @@ import { ContextRequest }           from '../../models/context/ContextRequest';
 import { RelevanceCandidate }       from '../../models/relevance/RelevanceCandidate';
 import { defaultCandidateRequest }  from '../../models/candidates/CandidateRequest';
 import { CandidateRequest }         from '../../models/candidates/CandidateRequest';
+import { Candidate }                from '../../models/candidates/Candidate';
+import { CandidateSource }          from '../../models/candidates/CandidateSource';
+import { CandidateSourceType }      from '../../models/candidates/CandidateSourceType';
 import { IntentAnalysis }           from '../../models/intent/IntentAnalysis';
+import { SemanticDiscoveryResult }  from '../../models/semantic/SemanticDiscoveryResult';
 
 /** Semantic version of the orchestration pipeline. Increment with each sprint. */
-const PIPELINE_VERSION = '3.3.5';
+const PIPELINE_VERSION = '3.3.6';
 
 /**
  * Coordinates the five-phase AI relevance pipeline.
@@ -40,6 +45,7 @@ const PIPELINE_VERSION = '3.3.5';
  * Phase 0 — Intent Analysis       : IIntentAnalysisService.analyze()
  * Phase 1 — Keyword Extraction    : IRelevanceScorerService.extractKeywords() + intent synonyms
  * Phase 2 — Candidate Generation  : ICandidateAggregator.aggregate()
+ * Phase 2.5 — Semantic Discovery  : ISemanticCandidateDiscoveryService.discover()
  * Phase 3 — Relevance Ranking     : IRelevanceEngine.buildContext() + score()
  * Phase 4 — Context Assembly      : IContextAssemblyService.assemble()
  * Phase 5 — Explainability        : IExplainabilityService.explain()
@@ -58,6 +64,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
         private readonly _intentAnalysisService:      IIntentAnalysisService,
         private readonly _keywordExtractor:           IRelevanceScorerService,
         private readonly _aggregator:                 ICandidateAggregator,
+        private readonly _semanticDiscoveryService:   ISemanticCandidateDiscoveryService,
         private readonly _relevanceEngine:            IRelevanceEngine,
         private readonly _assemblyService:            IContextAssemblyService,
         private readonly _queryService:               IWorkspaceQueryService,
@@ -115,11 +122,52 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
         const candidateRetrievalMs = Date.now() - p2Start;
         this._logger.info(`[AIRelevanceOrchestrator] Phase 2 — ${candidates.length} candidate(s) in ${candidateRetrievalMs}ms`);
 
+        // ── Phase 2.5: Semantic Candidate Discovery ─────────────────────────
+        const p25Start = Date.now();
+        let semanticDiscovery: SemanticDiscoveryResult | null = null;
+        let semanticCandidates: Candidate[] = [];
+        try {
+            semanticDiscovery = this._semanticDiscoveryService.discover({
+                prompt: request.prompt,
+                keywords,
+                maxCandidates: Math.max(request.maxCandidates, 150),
+                indexVersion,
+                graphVersion: null,
+                intentAnalysis,
+            });
+
+            semanticCandidates = semanticDiscovery.candidates.map(c => ({
+                relativePath:        c.relativePath,
+                fileName:            c.fileName,
+                language:            c.language,
+                estimatedTokenCount: c.estimatedTokenCount,
+                symbolCount:         c.symbolCount,
+                lineCount:           c.lineCount,
+                sources: [{
+                    providerName: 'SemanticCandidateDiscovery',
+                    sourceType: CandidateSourceType.Semantic,
+                    confidence: c.confidence,
+                }],
+                mergedConfidence: c.confidence,
+            }));
+        } catch (err) {
+            this._logger.error(
+                `[AIRelevanceOrchestrator] Phase 2.5 failed: ${String(err)}`,
+                err instanceof Error ? err : undefined,
+            );
+        }
+        const semanticDiscoveryMs = Date.now() - p25Start;
+        this._logger.info(
+            `[AIRelevanceOrchestrator] Phase 2.5 — ${semanticCandidates.length} semantic candidate(s) in ${semanticDiscoveryMs}ms`,
+        );
+
+        const mergedCandidates = this.mergeCandidates(candidates, semanticCandidates);
+
         // ── Phase 3: Relevance Ranking ─────────────────────────────────────────
         const p3Start  = Date.now();
         const fileMap  = new Map(this._queryService.getFiles().map(f => [f.relativePath, f]));
 
-        const relevanceCandidates: RelevanceCandidate[] = candidates
+        const relevanceCandidates: RelevanceCandidate[] = mergedCandidates
             .map(c => {
                 const file = fileMap.get(c.relativePath);
                 return file ? { file } : null;
@@ -352,6 +400,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
                     [PipelineStage.IntentAnalysis]:      intentAnalysisMs,
                     [PipelineStage.KeywordExtraction]:   keywordExtractionMs,
                     [PipelineStage.CandidateGeneration]: candidateRetrievalMs,
+                    [PipelineStage.SemanticDiscovery]:   semanticDiscoveryMs,
                     [PipelineStage.RelevanceRanking]:    rankingMs,
                     [PipelineStage.ContextAssembly]:     contextAssemblyMs,
                     [PipelineStage.Explainability]:      explainabilityMs,
@@ -359,7 +408,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
                 },
                 intentAnalysis,
                 keywords,
-                candidates,
+                candidates: mergedCandidates,
                 rankedCandidates: finalRankedCandidates,
                 contextPackage,
                 explanationResult,
@@ -377,7 +426,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
         const totalMs = Date.now() - totalStart;
         this._logger.info(
             `[AIRelevanceOrchestrator] Pipeline finished — ` +
-            `${candidates.length} candidates, ${finalRankedCandidates.length} ranked, ` +
+            `${mergedCandidates.length} candidates, ${finalRankedCandidates.length} ranked, ` +
             `${contextPackage.summary.totalFilesIncluded} context files, ` +
             `~${contextPackage.summary.estimatedTotalTokens} tokens, ${totalMs}ms total`
         );
@@ -391,6 +440,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
             intentAnalysisMs,
             keywordExtractionMs,
             candidateRetrievalMs,
+            semanticDiscoveryMs,
             rankingMs:        rankingMs + entityMatchMs + dependencyRankingMs,
             contextAssemblyMs,
             explainabilityMs,
@@ -400,7 +450,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
             warningCount: pipelineValidation?.health.totalWarnings ?? 0,
             errorCount:   pipelineValidation?.health.totalErrors   ?? 0,
             totalMs,
-            candidateCount:   candidates.length,
+            candidateCount:   mergedCandidates.length,
             rankedCount:      finalRankedCandidates.length,
             contextFileCount: contextPackage.summary.totalFilesIncluded,
             estimatedTokens:  contextPackage.summary.estimatedTotalTokens,
@@ -410,7 +460,8 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
             request,
             intentAnalysis,
             keywords,
-            candidates,
+            candidates: mergedCandidates,
+            semanticDiscovery,
             rankedCandidates: finalRankedCandidates,
             contextPackage,
             explanationResult,
@@ -437,6 +488,7 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
                     intentAnalysisMs,
                     keywordExtractionMs,
                     candidateRetrievalMs,
+                    semanticDiscoveryMs,
                     rankingMs,
                     entityRankingMs:      entityMatchMs,
                     budgetStrategyMs:     0,
@@ -448,8 +500,8 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
                     totalMs,
                 },
                 candidateCounts: {
-                    beforeDedup:      candidates.length,
-                    afterDedup:       candidates.length,
+                    beforeDedup:      candidates.length + semanticCandidates.length,
+                    afterDedup:       mergedCandidates.length,
                     excludedByRule:   0,
                     afterFiltering:   rankedCandidates.length,
                     finalRanked:      finalRankedCandidates.length,
@@ -496,5 +548,46 @@ export class AIRelevanceOrchestrator implements IAIRelevanceOrchestrator {
                 completed: true,
             } satisfies PipelineDiagnosticsReport,
         };
+    }
+
+    private mergeCandidates(base: Candidate[], semantic: Candidate[]): Candidate[] {
+        const map = new Map<string, Candidate>();
+
+        for (const c of base) {
+            map.set(c.relativePath, c);
+        }
+
+        for (const c of semantic) {
+            const existing = map.get(c.relativePath);
+            if (!existing) {
+                map.set(c.relativePath, c);
+                continue;
+            }
+
+            const mergedSources: CandidateSource[] = [
+                ...existing.sources,
+                ...c.sources.filter(s => !existing.sources.some(es =>
+                    es.providerName === s.providerName &&
+                    es.sourceType === s.sourceType &&
+                    es.confidence === s.confidence,
+                )),
+            ];
+
+            const mergedConfidence = Math.max(
+                existing.mergedConfidence,
+                c.mergedConfidence,
+                ...mergedSources.map(s => s.confidence),
+            );
+
+            map.set(c.relativePath, {
+                ...existing,
+                sources: mergedSources,
+                mergedConfidence,
+            });
+        }
+
+        return Array.from(map.values())
+            .sort((a, b) => b.mergedConfidence - a.mergedConfidence)
+            .slice(0, Math.max(base.length + semantic.length, 1));
     }
 }

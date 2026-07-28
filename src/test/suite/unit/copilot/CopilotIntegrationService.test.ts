@@ -40,7 +40,8 @@ function makeAIResponse(prompt = 'Fix the authentication service'): AIResponse {
         contextPackage:      pkg,
         statistics: {
             intentAnalysisMs:    5,  candidateRetrievalMs: 10,
-            keywordExtractionMs: 2,  rankingMs:            8,
+            keywordExtractionMs: 2,  semanticDiscoveryMs:  3,
+            rankingMs:            8,
             contextAssemblyMs:   12, explainabilityMs:     3,
             smartContextMs:      4,  validationMs:         2,
             totalMs:             46, candidateCount:       files.length,
@@ -48,6 +49,7 @@ function makeAIResponse(prompt = 'Fix the authentication service'): AIResponse {
             estimatedTokens:     5000, cacheHitRatio:      0,
             warningCount:        0,  errorCount:           0,
         },
+        semanticDiscovery: null,
         explanationResult: null,
         smartContext:      null,
         pipelineValidation: null,

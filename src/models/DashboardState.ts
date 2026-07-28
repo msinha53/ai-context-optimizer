@@ -81,6 +81,43 @@ export interface AIPipelineSummaryState {
 }
 
 /**
+ * Serialisable semantic discovery summary, safe to post to the webview.
+ * Derived from SemanticDiscoveryResult.
+ */
+export interface SemanticDiscoverySummaryState {
+    candidateCount: number;
+    durationMs: number;
+    discoverySignals: string[];
+    businessVocabularyMatches: number;
+    businessEntityMatches: number;
+    folderMatches: number;
+    dependencyMatches: number;
+    crossLayerMatches: number;
+    namespaceMatches: number;
+    technologyMatches: number;
+    domainMatches: number;
+    crossLayerRelationships: string[];
+    expandedKeywordCount: number;
+    ranAt: string;  // ISO 8601
+}
+
+/**
+ * Serialisable feature understanding summary, safe to post to the webview.
+ */
+export interface FeatureUnderstandingSummaryState {
+    detectedFeature: string;
+    detectedBusinessEntity: string;
+    detectedTechnologies: string[];
+    detectedOperations: string[];
+    businessVocabularyMatches: string[];
+    discoveryTimeMs: number;
+    candidateCount: number;
+    discoverySignals: string[];
+    crossLayerRelationships: string[];
+    analysedAt: string; // ISO 8601
+}
+
+/**
  * Serialisable clipboard outcome for the Prepare Prompt workflow.
  * Recorded after markdown prompt generation completes.
  */
@@ -445,6 +482,10 @@ export interface DashboardState {
     candidatePipeline: CandidatePipelineSummaryState | null;
     /** Null until the user triggers "Run AI Pipeline" for the first time this session. */
     aiPipeline: AIPipelineSummaryState | null;
+    /** Null until semantic discovery runs as part of the AI Pipeline. */
+    semanticDiscovery: SemanticDiscoverySummaryState | null;
+    /** Null until feature understanding runs as part of semantic discovery. */
+    featureUnderstanding: FeatureUnderstandingSummaryState | null;
     /** Null until the AI Pipeline is run and intent analysis is available. */
     intentAnalysis: IntentAnalysisSummaryState | null;
     /** Null until the AI Pipeline is run and explainability results are available. */
@@ -518,6 +559,8 @@ export type ExtensionMessage =
     | { type: 'candidatePipelineRunning' }
     | { type: 'aiPipelineCompleted';            summary: AIPipelineSummaryState }
     | { type: 'aiPipelineRunning' }
+    | { type: 'semanticDiscoveryCompleted';      summary: SemanticDiscoverySummaryState }
+    | { type: 'featureUnderstandingCompleted';   summary: FeatureUnderstandingSummaryState }
     | { type: 'intentAnalysisCompleted';         summary: IntentAnalysisSummaryState }
     | { type: 'explainabilityCompleted';         summary: ExplainabilitySummaryState }
     | { type: 'smartContextCompleted';            summary: SmartContextSummaryState }
@@ -565,6 +608,8 @@ export interface IDashboardStore {
     recordContextPackage(summary: ContextPackageSummaryState): void;
     recordCandidatePipeline(summary: CandidatePipelineSummaryState): void;
     recordAIPipeline(summary: AIPipelineSummaryState): void;
+    recordSemanticDiscovery(summary: SemanticDiscoverySummaryState): void;
+    recordFeatureUnderstanding(summary: FeatureUnderstandingSummaryState): void;
     recordIntentAnalysis(summary: IntentAnalysisSummaryState): void;
     recordExplainability(summary: ExplainabilitySummaryState): void;
     recordSmartContext(summary: SmartContextSummaryState): void;

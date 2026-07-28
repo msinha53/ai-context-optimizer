@@ -15,6 +15,8 @@ import {
     ContextPackageSummaryState,
     CandidatePipelineSummaryState,
     AIPipelineSummaryState,
+    SemanticDiscoverySummaryState,
+    FeatureUnderstandingSummaryState,
     IntentAnalysisSummaryState,
     ExplainabilitySummaryState,
     SmartContextSummaryState,
@@ -47,6 +49,8 @@ export class DashboardWebviewProvider implements IDashboardStore {
     private contextPackage:   ContextPackageSummaryState    | null = null;
     private candidatePipeline: CandidatePipelineSummaryState | null = null;
     private aiPipeline:        AIPipelineSummaryState          | null = null;
+    private semanticDiscovery: SemanticDiscoverySummaryState    | null = null;
+    private featureUnderstanding: FeatureUnderstandingSummaryState | null = null;
     private intentAnalysis:    IntentAnalysisSummaryState      | null = null;
     private explainability:    ExplainabilitySummaryState      | null = null;
     private smartContext:       SmartContextSummaryState         | null = null;
@@ -179,6 +183,18 @@ export class DashboardWebviewProvider implements IDashboardStore {
     recordAIPipeline(summary: AIPipelineSummaryState): void {
         this.aiPipeline = summary;
         this.postMessage({ type: 'aiPipelineCompleted', summary });
+    }
+
+    /** Called by RunAIPipelineCommand after semantic discovery data is available. */
+    recordSemanticDiscovery(summary: SemanticDiscoverySummaryState): void {
+        this.semanticDiscovery = summary;
+        this.postMessage({ type: 'semanticDiscoveryCompleted', summary });
+    }
+
+    /** Called by RunAIPipelineCommand after feature understanding data is available. */
+    recordFeatureUnderstanding(summary: FeatureUnderstandingSummaryState): void {
+        this.featureUnderstanding = summary;
+        this.postMessage({ type: 'featureUnderstandingCompleted', summary });
     }
 
     /** Called by RunAIPipelineCommand after intent analysis is available. */
@@ -411,6 +427,8 @@ export class DashboardWebviewProvider implements IDashboardStore {
             contextPackage:    this.contextPackage,
             candidatePipeline: this.candidatePipeline,
             aiPipeline:        this.aiPipeline,
+            semanticDiscovery: this.semanticDiscovery,
+            featureUnderstanding: this.featureUnderstanding,
             intentAnalysis:    this.intentAnalysis,
             explainability:    this.explainability,
             smartContext:      this.smartContext,

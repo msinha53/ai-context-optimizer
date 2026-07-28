@@ -6,6 +6,7 @@ export enum PipelineStage {
     IntentAnalysis      = 'IntentAnalysis',
     KeywordExtraction   = 'KeywordExtraction',
     CandidateGeneration = 'CandidateGeneration',
+    SemanticDiscovery   = 'SemanticDiscovery',
     RelevanceRanking    = 'RelevanceRanking',
     Explainability      = 'Explainability',
     SmartContext        = 'SmartContext',

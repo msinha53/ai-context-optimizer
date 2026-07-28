@@ -76,6 +76,45 @@ export class RunAIPipelineCommand implements ICommand {
                 ranAt:            response.ranAt,
             });
 
+            if (response.semanticDiscovery) {
+                const sd = response.semanticDiscovery;
+                const activeSignals = Object.entries(sd.statistics.signalHits)
+                    .filter(([, count]) => count > 0)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([name]) => name)
+                    .slice(0, 10);
+
+                this.dashboardStore.recordSemanticDiscovery({
+                    candidateCount:             sd.statistics.candidatesDiscovered,
+                    durationMs:                 sd.statistics.durationMs,
+                    discoverySignals:           activeSignals,
+                    businessVocabularyMatches:  sd.statistics.vocabularyMatches,
+                    businessEntityMatches:      sd.statistics.businessEntityMatches,
+                    folderMatches:              sd.statistics.folderMatches,
+                    dependencyMatches:          sd.statistics.dependencyMatches,
+                    crossLayerMatches:          sd.statistics.crossLayerMatches,
+                    namespaceMatches:           sd.statistics.namespaceMatches,
+                    technologyMatches:          sd.statistics.technologyMatches,
+                    domainMatches:              sd.statistics.domainMatches,
+                    crossLayerRelationships:    sd.statistics.crossLayerRelationships,
+                    expandedKeywordCount:       sd.statistics.expandedKeywordCount,
+                    ranAt:                      response.ranAt,
+                });
+
+                this.dashboardStore.recordFeatureUnderstanding({
+                    detectedFeature:            sd.featureAnalysis.detectedFeature,
+                    detectedBusinessEntity:     sd.featureAnalysis.detectedBusinessEntity,
+                    detectedTechnologies:       sd.featureAnalysis.detectedTechnologies,
+                    detectedOperations:         sd.featureAnalysis.detectedOperations,
+                    businessVocabularyMatches:  sd.featureAnalysis.businessVocabularyMatches,
+                    discoveryTimeMs:            sd.statistics.featureAnalysisMs,
+                    candidateCount:             sd.statistics.candidatesDiscovered,
+                    discoverySignals:           activeSignals,
+                    crossLayerRelationships:    sd.statistics.crossLayerRelationships,
+                    analysedAt:                 sd.featureAnalysis.analysedAt,
+                });
+            }
+
             this.dashboardStore.recordCandidatePipeline({
                 providersExecuted:          5,
                 candidatesRetrieved:        response.candidates.length,

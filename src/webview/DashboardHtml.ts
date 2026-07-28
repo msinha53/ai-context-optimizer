@@ -576,6 +576,138 @@ export function getDashboardHtml(webview: { cspSource: string }, nonce: string):
         </div>
     </section>
 
+    <section aria-label="Semantic Discovery">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Semantic Discovery</h2>
+                <p class="section-subtitle">Broad pre-ranking candidate expansion from semantic signals</p>
+            </div>
+            <span id="sd-timestamp" class="ws-timestamp"></span>
+        </div>
+
+        <div id="sd-empty" class="ctx-empty-state">
+            Run the AI Pipeline to see semantic discovery results.
+        </div>
+
+        <div id="sd-results" style="display:none">
+            <div class="stats-grid" style="margin-bottom:14px">
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Discovery Time</div>
+                    <div id="sd-time" class="ws-stat-value">0ms</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Candidates</div>
+                    <div id="sd-candidates" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Expanded Keywords</div>
+                    <div id="sd-expanded" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Vocabulary Matches</div>
+                    <div id="sd-vocab" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Business Entity Matches</div>
+                    <div id="sd-entity" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Folder Matches</div>
+                    <div id="sd-folder" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Dependency Matches</div>
+                    <div id="sd-dep" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Cross-layer Matches</div>
+                    <div id="sd-cross" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Namespace Matches</div>
+                    <div id="sd-namespace" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Technology Matches</div>
+                    <div id="sd-technology" class="ws-stat-value">0</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Domain Matches</div>
+                    <div id="sd-domain" class="ws-stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="ws-card">
+                <div class="ws-card-title">Active Discovery Signals</div>
+                <div id="sd-signals" class="intent-chip-list"></div>
+            </div>
+            <div class="ws-card" style="margin-top:10px">
+                <div class="ws-card-title">Cross-layer Relationships</div>
+                <div id="sd-cross-links" style="margin-top:8px"></div>
+            </div>
+        </div>
+    </section>
+
+    <section aria-label="Feature Understanding">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Feature Understanding</h2>
+                <p class="section-subtitle">Detected user feature intent and business vocabulary expansion</p>
+            </div>
+            <span id="fu-timestamp" class="ws-timestamp"></span>
+        </div>
+
+        <div id="fu-empty" class="ctx-empty-state">
+            Run the AI Pipeline to see feature understanding results.
+        </div>
+
+        <div id="fu-results" style="display:none">
+            <div class="stats-grid" style="margin-bottom:14px">
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Detected Feature</div>
+                    <div id="fu-feature" class="ws-stat-value">General</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Business Entity</div>
+                    <div id="fu-entity" class="ws-stat-value">None</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Discovery Time</div>
+                    <div id="fu-time" class="ws-stat-value">0ms</div>
+                </div>
+                <div class="ws-card" role="listitem">
+                    <div class="ws-card-title">Candidate Count</div>
+                    <div id="fu-candidates" class="ws-stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom:14px">
+                <div class="ws-card intent-chip-card" role="listitem">
+                    <div class="ws-card-title">Technologies</div>
+                    <div id="fu-technologies" class="intent-chip-list"></div>
+                </div>
+                <div class="ws-card intent-chip-card" role="listitem">
+                    <div class="ws-card-title">Operations</div>
+                    <div id="fu-operations" class="intent-chip-list"></div>
+                </div>
+                <div class="ws-card intent-chip-card" role="listitem">
+                    <div class="ws-card-title">Business Vocabulary Matches</div>
+                    <div id="fu-vocabulary" class="intent-chip-list"></div>
+                </div>
+            </div>
+
+            <div class="ws-card" style="margin-bottom:10px">
+                <div class="ws-card-title">Discovery Signals</div>
+                <div id="fu-signals" class="intent-chip-list"></div>
+            </div>
+
+            <div class="ws-card">
+                <div class="ws-card-title">Cross-layer Relationships</div>
+                <div id="fu-cross-links" style="margin-top:8px"></div>
+            </div>
+        </div>
+    </section>
+
     <section aria-label="Intent Analysis">
         <div class="section-header">
             <div>

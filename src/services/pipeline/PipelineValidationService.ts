@@ -82,6 +82,7 @@ export class PipelineValidationService implements IPipelineValidationService {
             intentAnalysisMs:     request.phaseTimings[PipelineStage.IntentAnalysis]      ?? 0,
             keywordExtractionMs:  request.phaseTimings[PipelineStage.KeywordExtraction]   ?? 0,
             candidateRetrievalMs: request.phaseTimings[PipelineStage.CandidateGeneration] ?? 0,
+            semanticDiscoveryMs:  request.phaseTimings[PipelineStage.SemanticDiscovery]   ?? 0,
             rankingMs:            request.phaseTimings[PipelineStage.RelevanceRanking]    ?? 0,
             contextAssemblyMs:    request.phaseTimings[PipelineStage.ContextAssembly]     ?? 0,
             explainabilityMs:     request.phaseTimings[PipelineStage.Explainability]      ?? 0,
